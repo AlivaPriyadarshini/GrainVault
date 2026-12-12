@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | GrainVault</title>
+
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="auth-page">
+    <div class="auth-visual">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">🌾</span>
+            GrainVault
+        </a>
+
+        <div class="visual-content">
+            <span class="eyebrow">SMART GRAIN STORAGE</span>
+            <h1>Your harvest.<br>Our responsibility.</h1>
+            <p>Manage your stored crops, monitor warehouse conditions and access your digital receipts — all in one place.</p>
+
+            <div class="visual-stats">
+                <div>
+                    <strong>24/7</strong>
+                    <span>Storage monitoring demo</span>
+                </div>
+                <div>
+                    <strong>100%</strong>
+                    <span>Digital record access</span>
+                </div>
+            </div>
+        </div>
+
+        <p class="visual-footer">Empowering farmers with smarter storage.</p>
+    </div>
+
+    <main class="auth-main">
+        <div class="auth-card">
+            <a href="index.html" class="mobile-brand">🌾 GrainVault</a>
+
+            <div class="auth-heading">
+                <span class="eyebrow">WELCOME BACK</span>
+                <h2>Login to your account</h2>
+                <p>Enter your credentials to continue.</p>
+            </div>
+
+            <form id="loginForm" data-endpoint="api/login.php">
+                <div class="form-group">
+                    <label for="identifier">Email or phone number</label>
+                    <input
+                        type="text"
+                        id="identifier"
+                        name="identifier"
+                        placeholder="Enter email or phone"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button type="button" class="toggle-password" data-target="password">Show</button>
+                    </div>
+                </div>
+
+                <div id="formMessage" class="form-message" role="alert"></div>
+
+                <button type="submit" class="auth-button" id="submitButton">
+                    Login to GrainVault <span>→</span>
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="register.html">Create account</a>
+            </p>
+
+            <p class="auth-back"><a href="index.html">← Back to home</a></p>
+        </div>
+    </main>
+</div>
+
+<script src="assets/js/auth.js"></script>
+</body>
+</html>

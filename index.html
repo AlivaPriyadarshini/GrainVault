@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GrainVault | Smart Warehouse Management</title>
+
+    <meta name="description" content="GrainVault is a smart digital warehouse platform for crop storage, temperature monitoring, inventory tracking and digital warehouse receipts.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-wheat-awn"></i>
+                </div>
+                <span>Grain<span class="logo-highlight">Vault</span></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="active">Home</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="login.html" class="login-link">Login</a>
+                <a href="register.html" class="btn btn-primary nav-btn">
+                    Get Started <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-bg-circle circle-one"></div>
+        <div class="hero-bg-circle circle-two"></div>
+
+        <div class="container hero-container">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    SMART AGRICULTURAL WAREHOUSE MANAGEMENT
+                </div>
+
+                <h1>
+                    Protect Your Harvest.
+                    <span>Manage It Smarter.</span>
+                </h1>
+
+                <p class="hero-description">
+                    A smarter way to store agricultural produce.
+                    Monitor storage conditions, track your inventory,
+                    calculate warehouse rent and access digital receipts
+                    — all in one platform.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="register.html" class="btn btn-primary">
+                        Get Started <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="#how-it-works" class="btn btn-outline">
+                        <i class="fa-solid fa-circle-play"></i>
+                        Explore Platform
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <div class="trust-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <strong>Secure. Transparent. Reliable.</strong>
+                        <span>Digital warehouse management made simple.</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- HERO DASHBOARD PREVIEW -->
+            <div class="hero-visual">
+
+                <div class="dashboard-preview">
+
+                    <div class="preview-header">
+                        <div>
+                            <span class="preview-label">WAREHOUSE OVERVIEW</span>
+                            <h3>Storage Dashboard</h3>
+                        </div>
+
+                        <div class="live-status">
+                            <span class="pulse-dot"></span>
+                            Demo Preview
+                        </div>
+                    </div>
+
+
+                    <div class="preview-stats">
+
+                        <div class="preview-stat">
+                            <div class="stat-icon green">
+                                <i class="fa-solid fa-wheat-awn"></i>
+                            </div>
+                            <span>Total Inventory</span>
+                            <h2>12,500 <small>kg</small></h2>
+                            <p>Stored crop quantity</p>
+                        </div>
+
+                        <div class="preview-stat">
+                            <div class="stat-icon orange">
+                                <i class="fa-solid fa-warehouse"></i>
+                            </div>
+                            <span>Active Chambers</span>
+                            <h2>08 <small>/ 10</small></h2>
+                            <p>Storage chambers</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="temperature-card">
+
+                        <div class="temperature-heading">
+                            <div>
+                                <span class="preview-label">CHAMBER A</span>
+                                <h3>Temperature Monitoring</h3>
+                            </div>
+
+                            <i class="fa-solid fa-temperature-half"></i>
+                        </div>
+
+                        <div class="temperature-reading">
+                            <h2>18.5<sup>°C</sup></h2>
+                            <span class="safe-tag">
+                                <i class="fa-solid fa-circle-check"></i>
+                                Demo reading
+                            </span>
+                        </div>
+
+                        <div class="temperature-bar">
+                            <span></span>
+                        </div>
+
+                        <div class="temperature-footer">
+                            <span>Simulated sensor data</span>
+                            <span>Humidity: 55%</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="receipt-card">
+
+                        <div class="receipt-icon">
+                            <i class="fa-solid fa-file-circle-check"></i>
+                        </div>
+
+                        <div class="receipt-info">
+                            <strong>Digital Warehouse Receipt</strong>
+                            <span>Receipt ID: GV-DEMO-001</span>
+                        </div>
+
+                        <div class="receipt-check">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="floating-card floating-top">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div>
+                        <strong>Secure Records</strong>
+                        <span>Digital receipts</span>
+                    </div>
+                </div>
+
+                <div class="floating-card floating-bottom">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <div>
+                        <strong>Smart Tracking</strong>
+                        <span>Inventory management</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURE HIGHLIGHTS -->
+    <section class="feature-strip">
+        <div class="container feature-strip-grid">
+
+            <div>
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Smart Inventory</span>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-temperature-low"></i>
+                <span>Temperature Monitoring</span>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-calculator"></i>
+                <span>Transparent Rent</span>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-qrcode"></i>
+                <span>Digital Receipts</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="section features-section" id="features">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-tag">OUR FEATURES</span>
+
+                <h2>
+                    Everything Your Warehouse
+                    <span>Needs in One Place.</span>
+                </h2>
+
+                <p>
+                    Manage agricultural storage operations with a
+                    transparent, organized and intelligent digital system.
+                </p>
+            </div>
+
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon green-icon">
+                        <i class="fa-solid fa-tractor"></i>
+                    </div>
+
+                    <h3>Farmer Management</h3>
+
+                    <p>
+                        Manage farmer profiles, crop deposits,
+                        storage records and withdrawal history
+                        through a single platform.
+                    </p>
+
+                    <a href="register.html">
+                        Explore feature <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+
+                <div class="feature-card">
+                    <div class="feature-icon orange-icon">
+                        <i class="fa-solid fa-warehouse"></i>
+                    </div>
+
+                    <h3>Smart Inventory</h3>
+
+                    <p>
+                        Track crop quantities, warehouse capacity,
+                        storage chambers and remaining inventory
+                        with accurate records.
+                    </p>
+
+                    <a href="register.html">
+                        Explore feature <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+
+                <div class="feature-card">
+                    <div class="feature-icon blue-icon">
+                        <i class="fa-solid fa-temperature-half"></i>
+                    </div>
+
+                    <h3>Temperature Monitoring</h3>
+
+                    <p>
+                        Monitor chamber temperature and humidity
+                        with simulated sensor readings and
+                        automatic threshold alerts.
+                    </p>
+
+                    <a href="register.html">
+                        Explore feature <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+
+                <div class="feature-card">
+                    <div class="feature-icon purple-icon">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                    </div>
+
+                    <h3>Automated Rent</h3>
+
+                    <p>
+                        Calculate storage charges based on
+                        deposited quantity, storage duration
+                        and configured warehouse rates.
+                    </p>
+
+                    <a href="register.html">
+                        Explore feature <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+
+                <div class="feature-card">
+                    <div class="feature-icon teal-icon">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </div>
+
+                    <h3>Digital Warehouse Receipts</h3>
+
+                    <p>
+                        Generate unique digital receipts with
+                        QR-based verification for convenient
+                        inventory tracking.
+                    </p>
+
+                    <a href="register.html">
+                        Explore feature <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+
+                <div class="feature-card">
+                    <div class="feature-icon red-icon">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+
+                    <h3>Analytics & Reports</h3>
+
+                    <p>
+                        View inventory summaries, warehouse
+                        utilization, rent records and
+                        storage activity through dashboards.
+                    </p>
+
+                    <a href="register.html">
+                        Explore feature <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="section workflow-section" id="how-it-works">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-tag">SIMPLE PROCESS</span>
+
+                <h2>
+                    From Crop Deposit to
+                    <span>Digital Receipt.</span>
+                </h2>
+
+                <p>
+                    Four simple steps to manage your agricultural
+                    storage journey.
+                </p>
+            </div>
+
+
+            <div class="workflow-grid">
+
+                <div class="workflow-card">
+                    <div class="workflow-number">01</div>
+                    <div class="workflow-icon">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3>Deposit Crops</h3>
+                    <p>
+                        Register your crops and record the quantity
+                        deposited in the warehouse.
+                    </p>
+                </div>
+
+
+                <div class="workflow-card">
+                    <div class="workflow-number">02</div>
+                    <div class="workflow-icon">
+                        <i class="fa-solid fa-temperature-half"></i>
+                    </div>
+                    <h3>Monitor Storage</h3>
+                    <p>
+                        Track chamber conditions and monitor
+                        temperature and humidity records.
+                    </p>
+                </div>
+
+
+                <div class="workflow-card">
+                    <div class="workflow-number">03</div>
+                    <div class="workflow-icon">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                    </div>
+                    <h3>Get Digital Receipt</h3>
+                    <p>
+                        Receive a unique digital warehouse receipt
+                        for your deposited inventory.
+                    </p>
+                </div>
+
+
+                <div class="workflow-card">
+                    <div class="workflow-number">04</div>
+                    <div class="workflow-icon">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h3>Track & Withdraw</h3>
+                    <p>
+                        Check stored quantities, rent records
+                        and request crop withdrawals.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="section about-section" id="about">
+
+        <div class="container about-container">
+
+            <div class="about-visual">
+
+                <div class="about-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000"
+                        alt="Green agricultural farmland"
+                        loading="lazy"
+                    >
+
+                    <div class="image-overlay">
+                        <i class="fa-solid fa-leaf"></i>
+                        <span>Growing a Smarter Agricultural Future</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="about-content">
+
+                <span class="section-tag">ABOUT GRAINVAULT</span>
+
+                <h2>
+                    Building a Smarter
+                    <span>Future for Crop Storage.</span>
+                </h2>
+
+                <p>
+                    GrainVault is designed to simplify agricultural
+                    warehouse operations by bringing farmers,
+                    inventory management and storage monitoring
+                    together on one digital platform.
+                </p>
+
+                <p>
+                    Our goal is to improve transparency, reduce
+                    manual record-keeping and make warehouse
+                    information easier to access.
+                </p>
+
+                <div class="about-points">
+
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Transparent inventory records
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Organized warehouse operations
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Accessible digital receipts
+                    </div>
+
+                </div>
+
+                <a href="register.html" class="btn btn-primary">
+                    Join GrainVault <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+
+        <div class="container cta-container">
+
+            <div>
+                <span class="cta-tag">SMARTER STORAGE STARTS HERE</span>
+
+                <h2>
+                    Ready to Manage Your
+                    Warehouse Smarter?
+                </h2>
+
+                <p>
+                    Bring your agricultural storage operations
+                    into one organized digital platform.
+                </p>
+            </div>
+
+            <a href="register.html" class="btn cta-btn">
+                Get Started Now
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo footer-logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-wheat-awn"></i>
+                    </div>
+                    <span>Grain<span class="logo-highlight">Vault</span></span>
+                </a>
+
+                <p>
+                    Secure storage. Smart monitoring.
+                    Transparent warehouse management.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#about">About Us</a>
+            </div>
+
+
+            <div class="footer-links">
+                <h4>Account</h4>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            </div>
+
+
+            <div class="footer-links">
+                <h4>Our Mission</h4>
+                <p>
+                    Making agricultural storage more transparent,
+                    organized and accessible through technology.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>
+                    &copy; <span id="currentYear"></span> GrainVault.
+                    All Rights Reserved.
+                </p>
+
+                <span>Built for a smarter agricultural future 🌱</span>
+            </div>
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="assets/js/landing.js"></script>
+
+</body>
+</html>
