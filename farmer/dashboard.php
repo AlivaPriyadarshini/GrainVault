@@ -2,36 +2,35 @@
 require '../config/database.php';
 requireRole('farmer');
 
-$farmerId = $_SESSION['user_id'];
+$farmerId   =$_SESSION['farmer']['user_id'];
+$farmerName =$_SESSION['farmer']['full_name'];
 
-// Farmer KPI Metrics
-$stmtStock = $pdo->prepare("SELECT COALESCE(SUM(quantity_kg), 0) FROM deposits WHERE farmer_id = ? AND status = 'Stored'");
+$stmtStock =$pdo->prepare("SELECT COALESCE(SUM(COALESCE(verified_weight_kg, quantity_kg)), 0) FROM deposits WHERE farmer_id = ? AND status IN ('Stored', 'Pending Withdrawal')");
 $stmtStock->execute([$farmerId]);
-$myStock = $stmtStock->fetchColumn();
+$myStock =$stmtStock->fetchColumn();
 
-$stmtReceipts = $pdo->prepare("SELECT COUNT(*) FROM deposits WHERE farmer_id = ? AND status = 'Stored'");
+$stmtReceipts =$pdo->prepare("SELECT COUNT(*) FROM deposits WHERE farmer_id = ? AND status IN ('Stored', 'Pending Withdrawal')");
 $stmtReceipts->execute([$farmerId]);
-$myActiveReceipts = $stmtReceipts->fetchColumn();
+$myActiveReceipts =$stmtReceipts->fetchColumn();
 
-$stmtRent = $pdo->prepare("
-    SELECT COALESCE(SUM(d.quantity_kg * c.rate_per_kg_month * (GREATEST(1, DATEDIFF(CURDATE(), d.deposit_date)) / 30)), 0)
+$stmtRent =$pdo->prepare("
+    SELECT COALESCE(SUM(COALESCE(d.verified_weight_kg, d.quantity_kg) * c.rate_per_kg_month * (GREATEST(1, DATEDIFF(CURDATE(), d.deposit_date)) / 30)), 0)
     FROM deposits d
     JOIN chambers c ON d.chamber_id = c.chamber_id
-    WHERE d.farmer_id = ? AND d.status = 'Stored'
+    WHERE d.farmer_id = ? AND d.status IN ('Stored', 'Pending Withdrawal')
 ");
 $stmtRent->execute([$farmerId]);
-$myAccruedRent = $stmtRent->fetchColumn();
+$myAccruedRent =$stmtRent->fetchColumn();
 
-// Farmer's Stored Crops
-$stmtDeposits = $pdo->prepare("
+$stmtDeposits =$pdo->prepare("
     SELECT d.*, c.chamber_name, c.storage_type
     FROM deposits d
     JOIN chambers c ON d.chamber_id = c.chamber_id
     WHERE d.farmer_id = ?
-    ORDER BY d.deposit_id DESC LIMIT 5
+    ORDER BY d.deposit_id DESC LIMIT 6
 ");
 $stmtDeposits->execute([$farmerId]);
-$myDeposits = $stmtDeposits->fetchAll();
+$myDeposits =$stmtDeposits->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -57,27 +56,26 @@ $myDeposits = $stmtDeposits->fetchAll();
             <a href="rent.php" class="nav-item"><i class="fa-solid fa-file-invoice-dollar"></i><span>Rent & Billing</span></a>
         </nav>
         <div class="sidebar-footer">
-            <a href="../api/login.php?action=logout" class="nav-item logout-btn"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+            <a href="../api/login.php?action=logout&role=farmer" class="nav-item logout-btn"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
         </div>
     </aside>
 
     <main class="main-content">
         <div class="topbar">
             <div>
-                <h1>Welcome, <?= htmlspecialchars($_SESSION['full_name']) ?></h1>
-                <p>Track your stored harvest, live chamber conditions, and digital warehouse receipts</p>
+                <h1>Welcome, <?= htmlspecialchars($farmerName) ?></h1>
+                <p>Track your stored harvest, live chamber telemetry, and verified digital receipts</p>
             </div>
             <div class="user-pill">
                 <i class="fa-solid fa-tractor"></i>
-                <span>Farmer Portal</span>
+                <span><?= htmlspecialchars($farmerName) ?> (Farmer)</span>
             </div>
         </div>
 
-        <!-- FARMER KPI CARDS -->
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-top">
-                    <span>My Stored Harvest</span>
+                    <span>Verified Stored Harvest</span>
                     <div class="stat-icon icon-green"><i class="fa-solid fa-wheat-awn"></i></div>
                 </div>
                 <h2><?= number_format($myStock, 0) ?> <small style="font-size:14px; color:var(--muted);">kg</small></h2>
@@ -100,7 +98,6 @@ $myDeposits = $stmtDeposits->fetchAll();
             </div>
         </div>
 
-        <!-- LIVE STORAGE CONDITIONS -->
         <div class="panel">
             <div class="panel-header">
                 <h3><i class="fa-solid fa-temperature-half" style="color:var(--green);"></i> Live Warehouse Chamber Conditions</h3>
@@ -111,20 +108,19 @@ $myDeposits = $stmtDeposits->fetchAll();
             </div>
         </div>
 
-        <!-- MY RECENT DEPOSITS -->
         <div class="panel">
             <div class="panel-header">
-                <h3>My Recent Crop Deposits</h3>
-                <a href="receipts.php" class="btn btn-primary btn-sm">View Digital Receipts</a>
+                <h3>My Stored Harvest Details</h3>
+                <a href="inventory.php" class="btn btn-primary btn-sm">+ Deposit / Manage Crops</a>
             </div>
             <div class="table-wrap">
                 <table>
                     <thead>
                         <tr>
                             <th>Receipt ID</th>
-                            <th>Crop</th>
+                            <th>Crop & Grade</th>
                             <th>Chamber</th>
-                            <th>Quantity</th>
+                            <th>Weight</th>
                             <th>Deposit Date</th>
                             <th>Status</th>
                         </tr>
@@ -133,16 +129,17 @@ $myDeposits = $stmtDeposits->fetchAll();
                         <?php if (empty($myDeposits)): ?>
                             <tr><td colspan="6" style="text-align:center; color:var(--muted);">No crop deposits recorded yet.</td></tr>
                         <?php else: ?>
-                            <?php foreach ($myDeposits as $row): ?>
+                            <?php foreach ($myDeposits as $row):$badgeClass = $row['status'] === 'Stored' ? 'badge-safe' : ($row['status'] === 'Rejected' ? 'badge-danger' : 'badge-warn');
+                            ?>
                             <tr>
                                 <td><strong><?= htmlspecialchars($row['receipt_no']) ?></strong></td>
-                                <td><?= htmlspecialchars($row['crop_name']) ?></td>
+                                <td><?= htmlspecialchars($row['crop_name']) ?> <small style="color:var(--muted);">(<?= htmlspecialchars($row['quality_grade'] ?? 'Grade A') ?>)</small></td>
                                 <td><?= htmlspecialchars($row['chamber_name']) ?></td>
-                                <td><?= number_format($row['quantity_kg'], 1) ?> kg</td>
+                                <td><strong><?= number_format($row['verified_weight_kg'] ?? $row['quantity_kg'], 1) ?> kg</strong></td>
                                 <td><?= htmlspecialchars($row['deposit_date']) ?></td>
                                 <td>
-                                    <span class="badge <?= $row['status'] === 'Stored' ? 'badge-safe' : 'badge-warn' ?>">
-                                        <?= $row['status'] ?>
+                                    <span class="badge <?= $badgeClass ?>">
+                                        <?= htmlspecialchars($row['status']) ?>
                                     </span>
                                 </td>
                             </tr>

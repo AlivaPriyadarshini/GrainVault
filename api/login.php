@@ -1,15 +1,18 @@
 <?php
 require '../config/database.php';
 
-// 1. Handle Logout (?action=logout)
 if (isset($_GET['action']) && $_GET['action'] === 'logout') {
-    session_unset();
-    session_destroy();
+    $role = $_GET['role'] ?? '';
+    if ($role && isset($_SESSION[$role])) {
+        unset($_SESSION[$role]);
+    } else {
+        session_unset();
+        session_destroy();
+    }
     header("Location: ../login.html");
     exit;
 }
 
-// 2. Handle Login Form Submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email    = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
@@ -19,16 +22,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = $stmt->fetch();
 
     if ($user && password_verify($password, $user['password_hash'])) {
-        $_SESSION['user_id']   = $user['user_id'];
-        $_SESSION['full_name'] = $user['full_name'];
-        $_SESSION['email']     = $user['email'];
-        $_SESSION['role']      = $user['role'];
+        $role = $user['role'];
+        $_SESSION[$role] = [
+            'user_id'   => $user['user_id'],
+            'full_name' => $user['full_name'],
+            'email'     => $user['email'],
+            'role'      => $role,
+        ];
 
-        if ($user['role'] === 'admin') {
-            header("Location: ../admin/dashboard.php");
-        } else {
-            header("Location: ../farmer/dashboard.php");
-        }
+        header("Location: ../{$role}/dashboard.php");
         exit;
     }
 

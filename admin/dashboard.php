@@ -2,21 +2,18 @@
 require '../config/database.php';
 requireRole('admin');
 
-// KPI Metrics
-$totalStock =$pdo->query("SELECT COALESCE(SUM(quantity_kg), 0) FROM deposits WHERE status = 'Stored'")->fetchColumn();
-$activeChambers =$pdo->query("SELECT COUNT(*) FROM chambers")->fetchColumn();
-$totalFarmers =$pdo->query("SELECT COUNT(*) FROM users WHERE role = 'farmer'")->fetchColumn();
+$totalStock     = $pdo->query("SELECT COALESCE(SUM(quantity_kg), 0) FROM deposits WHERE status = 'Stored'")->fetchColumn();
+$activeChambers = $pdo->query("SELECT COUNT(*) FROM chambers")->fetchColumn();
+$totalFarmers   = $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'farmer'")->fetchColumn();
 
-// Total Live Accrued Rent across active deposits
-$totalRent =$pdo->query("
+$totalRent = $pdo->query("
     SELECT COALESCE(SUM(d.quantity_kg * c.rate_per_kg_month * (GREATEST(1, DATEDIFF(CURDATE(), d.deposit_date)) / 30)), 0)
     FROM deposits d
     JOIN chambers c ON d.chamber_id = c.chamber_id
     WHERE d.status = 'Stored'
 ")->fetchColumn();
 
-// Recent Deposits
-$recentDeposits =$pdo->query("
+$recentDeposits = $pdo->query("
     SELECT d.*, u.full_name AS farmer_name, c.chamber_name
     FROM deposits d
     JOIN users u ON d.farmer_id = u.user_id
@@ -48,7 +45,7 @@ $recentDeposits =$pdo->query("
             <a href="farmers.php" class="nav-item"><i class="fa-solid fa-tractor"></i><span>Farmers</span></a>
         </nav>
         <div class="sidebar-footer">
-            <a href="../api/login.php?action=logout" class="nav-item logout-btn"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+            <a href="../api/login.php?action=logout&role=admin" class="nav-item logout-btn"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
         </div>
     </aside>
 
@@ -60,11 +57,10 @@ $recentDeposits =$pdo->query("
             </div>
             <div class="user-pill">
                 <i class="fa-solid fa-user-shield"></i>
-                <span><?= htmlspecialchars($_SESSION['full_name']) ?> (Admin)</span>
+                <span><?= htmlspecialchars($_SESSION['admin']['full_name']) ?> (Admin)</span>
             </div>
         </div>
 
-        <!-- KPI CARDS -->
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-top">
@@ -99,7 +95,6 @@ $recentDeposits =$pdo->query("
             </div>
         </div>
 
-        <!-- LIVE CHAMBER MONITORING -->
         <div class="panel">
             <div class="panel-header">
                 <h3><i class="fa-solid fa-tower-broadcast" style="color:var(--green);"></i> Live Chamber Telemetry</h3>
@@ -112,7 +107,6 @@ $recentDeposits =$pdo->query("
             </div>
         </div>
 
-        <!-- RECENT DEPOSITS -->
         <div class="panel">
             <div class="panel-header">
                 <h3>Recent Warehouse Deposits</h3>
@@ -132,7 +126,7 @@ $recentDeposits =$pdo->query("
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($recentDeposits as$row): ?>
+                        <?php foreach ($recentDeposits as $row): ?>
                         <tr>
                             <td><strong><?= htmlspecialchars($row['receipt_no']) ?></strong></td>
                             <td><?= htmlspecialchars($row['farmer_name']) ?></td>

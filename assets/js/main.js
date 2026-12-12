@@ -65,3 +65,16 @@ document.addEventListener("DOMContentLoaded", () => {
 function printReceipt(receiptNo) {
     window.print();
 }
+
+function printReceipt(receiptNo) {
+    const cards = document.querySelectorAll('.e-receipt');
+    cards.forEach(card => {
+        if (!card.innerText.includes(receiptNo)) {
+            card.style.display = 'none';
+        }
+    });
+    window.print();
+    cards.forEach(card => {
+        card.style.display = '';
+    });
+}

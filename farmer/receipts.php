@@ -2,7 +2,7 @@
 require '../config/database.php';
 requireRole('farmer');
 
-$farmerId = $_SESSION['user_id'];
+$farmerId = $_SESSION['farmer']['user_id'];
 
 $stmt = $pdo->prepare("
     SELECT d.*, u.full_name AS farmer_name, u.phone, c.chamber_name, c.storage_type, c.rate_per_kg_month
@@ -14,6 +14,12 @@ $stmt = $pdo->prepare("
 ");
 $stmt->execute([$farmerId]);
 $receipts = $stmt->fetchAll();
+
+// Build dynamic base URL so QR codes work across LAN IP, ngrok, or live domains
+$scheme        = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$host          = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$baseDir       = rtrim(dirname(dirname($_SERVER['SCRIPT_NAME'])), '/\\');
+$verifyBaseUrl = "{$scheme}://{$host}{$baseDir}/verify.php";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -40,7 +46,7 @@ $receipts = $stmt->fetchAll();
             <a href="rent.php" class="nav-item"><i class="fa-solid fa-file-invoice-dollar"></i><span>Rent & Billing</span></a>
         </nav>
         <div class="sidebar-footer">
-            <a href="../api/login.php?action=logout" class="nav-item logout-btn"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+            <a href="../api/login.php?action=logout&role=farmer" class="nav-item logout-btn"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
         </div>
     </aside>
 
@@ -62,7 +68,9 @@ $receipts = $stmt->fetchAll();
         <?php else: ?>
             <div class="receipt-grid">
                 <?php foreach ($receipts as $idx => $r): 
-                    $qrPayload = "GrainVault Receipt: {$r['receipt_no']} | Farmer: {$r['farmer_name']} | Crop: {$r['crop_name']} ({$r['quantity_kg']} kg) | Status: {$r['status']}";
+                    $qrPayload  = $verifyBaseUrl . "?receipt=" . urlencode($r['receipt_no']);
+                    $netWeight  = $r['verified_weight_kg'] ?? $r['quantity_kg'];
+                    $badgeClass = $r['status'] === 'Stored' ? 'badge-safe' : ($r['status'] === 'Rejected' ? 'badge-danger' : 'badge-warn');
                 ?>
                 <div class="e-receipt">
                     <div class="e-receipt-head">
@@ -70,22 +78,25 @@ $receipts = $stmt->fetchAll();
                             <span style="font-size:10px; font-weight:800; color:var(--green); letter-spacing:1px;">DIGITAL WAREHOUSE RECEIPT</span>
                             <h3 style="font-family:'Outfit',sans-serif; font-size:18px; margin-top:3px;"><?= htmlspecialchars($r['receipt_no']) ?></h3>
                         </div>
-                        <span class="badge <?= $r['status'] === 'Stored' ? 'badge-safe' : 'badge-warn' ?>">
-                            <?= $r['status'] ?>
+                        <span class="badge <?= $badgeClass ?>">
+                            <?= htmlspecialchars($r['status']) ?>
                         </span>
                     </div>
 
                     <div class="e-receipt-row"><span>Depositor</span><strong><?= htmlspecialchars($r['farmer_name']) ?></strong></div>
                     <div class="e-receipt-row"><span>Commodity</span><strong><?= htmlspecialchars($r['crop_name']) ?></strong></div>
-                    <div class="e-receipt-row"><span>Net Weight</span><strong><?= number_format($r['quantity_kg'], 1) ?> kg</strong></div>
+                    <div class="e-receipt-row"><span>Quality Grade</span><strong><?= htmlspecialchars($r['quality_grade'] ?? 'Grade A (Premium)') ?></strong></div>
+                    <div class="e-receipt-row"><span>Verified Weight</span><strong><?= number_format($netWeight, 1) ?> kg</strong></div>
                     <div class="e-receipt-row"><span>Chamber</span><strong><?= htmlspecialchars($r['chamber_name']) ?> (<?= htmlspecialchars($r['storage_type']) ?>)</strong></div>
                     <div class="e-receipt-row"><span>Deposit Date</span><strong><?= htmlspecialchars($r['deposit_date']) ?></strong></div>
                     <div class="e-receipt-row"><span>Storage Rate</span><strong>₹<?= number_format($r['rate_per_kg_month'], 2) ?> / kg / month</strong></div>
 
                     <div style="display:flex; align-items:center; justify-content:space-between; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
-                        <div id="qr-<?= $idx ?>"></div>
+                        <a href="<?= htmlspecialchars($qrPayload) ?>" target="_blank" title="Open Verification Page">
+                            <div id="qr-<?= $idx ?>"></div>
+                        </a>
                         <div style="text-align:right;">
-                            <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">Scan to verify authenticity</div>
+                            <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">Scan or click QR to verify</div>
                             <button onclick="printReceipt('<?= htmlspecialchars($r['receipt_no']) ?>')" class="btn btn-outline btn-sm no-print">
                                 <i class="fa-solid fa-print"></i> Print Receipt
                             </button>

@@ -53,7 +53,7 @@ $chambers = $pdo->query("
             <a href="farmers.php" class="nav-item"><i class="fa-solid fa-tractor"></i><span>Farmers</span></a>
         </nav>
         <div class="sidebar-footer">
-            <a href="../api/login.php?action=logout" class="nav-item logout-btn"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+            <a href="../api/login.php?action=logout&role=admin" class="nav-item logout-btn"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
         </div>
     </aside>
 

@@ -2,9 +2,8 @@
 require '../config/database.php';
 requireRole('farmer');
 
-$farmerId = $_SESSION['user_id'];
+$farmerId = $_SESSION['farmer']['user_id'];
 
-// Active Rent Breakdown
 $activeStmt = $pdo->prepare("
     SELECT d.receipt_no, d.crop_name, d.quantity_kg, d.deposit_date,
            c.chamber_name, c.rate_per_kg_month,
@@ -12,7 +11,7 @@ $activeStmt = $pdo->prepare("
            ROUND(d.quantity_kg * c.rate_per_kg_month * (GREATEST(1, DATEDIFF(CURDATE(), d.deposit_date)) / 30), 2) AS accrued_rent
     FROM deposits d
     JOIN chambers c ON d.chamber_id = c.chamber_id
-    WHERE d.farmer_id = ? AND d.status = 'Stored'
+    WHERE d.farmer_id = ? AND d.status IN ('Stored', 'Pending Withdrawal')
     ORDER BY d.deposit_date ASC
 ");
 $activeStmt->execute([$farmerId]);
@@ -20,7 +19,6 @@ $activeRents = $activeStmt->fetchAll();
 
 $totalDue = array_sum(array_column($activeRents, 'accrued_rent'));
 
-// Past Settled Withdrawals
 $historyStmt = $pdo->prepare("
     SELECT w.withdrawal_date, w.final_rent_paid, d.receipt_no, d.crop_name, d.quantity_kg, d.deposit_date
     FROM withdrawals w
@@ -55,7 +53,7 @@ $settledHistory = $historyStmt->fetchAll();
             <a href="rent.php" class="nav-item active"><i class="fa-solid fa-file-invoice-dollar"></i><span>Rent & Billing</span></a>
         </nav>
         <div class="sidebar-footer">
-            <a href="../api/login.php?action=logout" class="nav-item logout-btn"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+            <a href="../api/login.php?action=logout&role=farmer" class="nav-item logout-btn"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
         </div>
     </aside>
 
@@ -71,7 +69,6 @@ $settledHistory = $historyStmt->fetchAll();
             </div>
         </div>
 
-        <!-- ACTIVE ACCRUED RENT -->
         <div class="panel">
             <div class="panel-header">
                 <h3>Active Storage Rent Breakdown</h3>
@@ -110,7 +107,6 @@ $settledHistory = $historyStmt->fetchAll();
             </div>
         </div>
 
-        <!-- SETTLED WITHDRAWALS HISTORY -->
         <div class="panel">
             <div class="panel-header">
                 <h3>Settled Rent History (Withdrawn Batches)</h3>
