@@ -6,7 +6,7 @@ if (session_status() === PHP_SESSION_NONE) {
 $host = 'localhost';
 $db   = 'grainvault';
 $user = 'root';
-$pass = '';
+$pass = 'root';
 
 try {
     $pdo = new PDO(
